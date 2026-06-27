@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Rezerwacje</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="navbar">
+    <div class="brand">⛵ KejaCzarter</div>
+    <nav>
+        <a href="/">Strona główna</a>
+        <a href="/yachts">Oferta jachtów</a>
+        <a href="/bookings">Rezerwacje</a>
+    </nav>
+</header>
+
+<main class="container">
+    <h1>Lista rezerwacji</h1>
+    <p class="lead">Poniżej widoczne są rezerwacje zapisane w bazie danych.</p>
+
+    <div class="table-box">
+        <table>
+            <thead>
+            <tr>
+                <th>Klient</th>
+                <th>Jacht</th>
+                <th>Data od</th>
+                <th>Data do</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="booking : ${bookings}">
+                <td th:text="${booking.customerName}">Jan Kowalski</td>
+                <td th:text="${booking.yacht.name}">Keja One</td>
+                <td th:text="${booking.startDate}">2026-06-12</td>
+                <td th:text="${booking.endDate}">2026-06-15</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

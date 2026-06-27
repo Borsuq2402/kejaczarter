@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Rezerwacja</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="navbar">
+    <div class="brand">⛵ KejaCzarter</div>
+    <nav>
+        <a href="/">Strona główna</a>
+        <a href="/yachts">Oferta jachtów</a>
+        <a href="/bookings">Rezerwacje</a>
+    </nav>
+</header>
+
+<main class="container two-columns">
+    <section class="panel">
+        <h1>Rezerwacja</h1>
+        <p class="lead">Wypełnij formularz, aby zarezerwować wybrany jacht.</p>
+
+        <form th:action="@{/booking/{id}(id=${yacht.id})}" method="post">
+            <label>Imię i nazwisko</label>
+            <input type="text" name="customerName" placeholder="Jan Kowalski" required>
+
+            <label>Data od</label>
+            <input type="date" name="startDate" required>
+
+            <label>Data do</label>
+            <input type="date" name="endDate" required>
+
+            <button class="btn" type="submit">Zarezerwuj</button>
+        </form>
+    </section>
+
+    <aside class="card small-card">
+        <div class="yacht-icon small" aria-label="Ikona jachtu">⛵</div>
+        <div class="card-content">
+            <h2 th:text="${yacht.name}">Keja One</h2>
+            <p class="muted" th:text="${yacht.model}">Nexus Revo 870</p>
+            <p>👥 <span th:text="${yacht.capacity}">6</span> osób</p>
+            <p>💰 <span th:text="${yacht.pricePerDay}">650</span> zł / dzień</p>
+        </div>
+    </aside>
+</main>
+</body>
+</html>

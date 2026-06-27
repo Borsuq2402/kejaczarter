@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Oferta jachtów</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="navbar">
+    <div class="brand">⛵ KejaCzarter</div>
+    <nav>
+        <a href="/">Strona główna</a>
+        <a href="/yachts">Oferta jachtów</a>
+        <a href="/bookings">Rezerwacje</a>
+    </nav>
+</header>
+
+<main class="container">
+    <h1>Oferta jachtów</h1>
+    <p class="lead">Wybierz jeden z dostępnych jachtów i przejdź do formularza rezerwacji.</p>
+
+    <section class="cards">
+        <article class="card" th:each="yacht : ${yachts}">
+            <div class="yacht-icon" aria-label="Ikona jachtu">⛵</div>
+            <div class="card-content">
+                <h2 th:text="${yacht.name}">Keja One</h2>
+                <p class="muted" th:text="${yacht.model}">Nexus Revo 870</p>
+                <p>👥 <span th:text="${yacht.capacity}">6</span> osób</p>
+                <p>💰 <span th:text="${yacht.pricePerDay}">650</span> zł / dzień</p>
+                <a class="btn full" th:href="@{/booking/{id}(id=${yacht.id})}">Rezerwuj</a>
+            </div>
+        </article>
+    </section>
+</main>
+</body>
+</html>
